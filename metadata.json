@@ -1,0 +1,8 @@
+{
+  "name": "Toán Học Vippro 12A2",
+  "description": "Nền tảng học Toán THPT toàn diện (Lớp 10, 11, 12) tích hợp Trợ giảng Gemini AI, Phòng Hình học Không gian 3D Three.js, Phòng Xác suất Thống kê và Ngân hàng đề thi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

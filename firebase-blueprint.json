@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Hồ sơ học sinh hoặc quản trị viên MATHMASTER AI (PII được bảo vệ nghiêm ngặt cho chủ sở hữu và Admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 2048 },
+        "gradeLevel": { "type": "number", "enum": [10, 11, 12] },
+        "textbookSeries": { "type": "string", "enum": ["ket_noi", "chan_troi", "canh_dieu"] },
+        "dailyGoalMinutes": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "totalStudyMinutes": { "type": "number" },
+        "completedLessonIds": { "type": "array" },
+        "bookmarkedQuestionIds": { "type": "array" },
+        "favoriteLessonIds": { "type": "array" },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "gradeLevel", "textbookSeries", "dailyGoalMinutes", "streakDays", "totalStudyMinutes", "completedLessonIds", "bookmarkedQuestionIds", "role", "createdAt", "updatedAt"]
+    },
+    "PracticeAttempt": {
+      "title": "PracticeAttempt",
+      "description": "Lịch sử làm bài tập và đề thi thử của học sinh.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "grade": { "type": "number", "enum": [10, 11, 12] },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "mode": { "type": "string", "enum": ["practice", "exam"] },
+        "score": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "totalCount": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "weakTopics": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "grade", "topicId", "mode", "score", "correctCount", "totalCount", "durationSeconds", "weakTopics", "createdAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Phiên hội thoại với trợ giảng Toán học Vippro.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "mode": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "messageCount": { "type": "number" },
+        "lastMessagePreview": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "mode", "messageCount", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Tin nhắn trong phiên hội thoại với trợ lý Vippro AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 15000 },
+        "hasImage": { "type": "boolean" },
+        "intent": { "type": "string", "enum": ["math_tutor", "chat", "study", "creative"] },
+        "rating": { "type": "string", "enum": ["up", "down"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sessionId", "role", "content", "hasImage", "createdAt"]
+    },
+    "MemorySetting": {
+      "title": "MemorySetting",
+      "description": "Trạng thái xin phép bộ nhớ dài hạn có kiểm soát của người dùng.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "consentEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "consentEnabled", "updatedAt"]
+    },
+    "MemoryNote": {
+      "title": "MemoryNote",
+      "description": "Ghi chú sở thích và mục tiêu học tập được người dùng cho phép lưu trữ dài hạn.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["learning_goal", "preference", "subject_interest", "schedule"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "content", "createdAt", "updatedAt"]
+    },
+    "StudyGoal": {
+      "title": "StudyGoal",
+      "description": "Mục tiêu và lịch học cá nhân của học sinh.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "grade": { "type": "number", "enum": [10, 11, 12] },
+        "targetDate": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "grade", "targetDate", "completed", "createdAt", "updatedAt"]
+    },
+    "LessonContent": {
+      "title": "LessonContent",
+      "description": "Bài học Toán THPT do quản trị viên quản lý và cập nhật.",
+      "type": "object",
+      "properties": {
+        "grade": { "type": "number", "enum": [10, 11, 12] },
+        "chapter": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "textbookNote": { "type": "string", "maxLength": 300 },
+        "objectives": { "type": "array" },
+        "keyKnowledge": { "type": "string", "maxLength": 5000 },
+        "definitions": { "type": "string", "maxLength": 5000 },
+        "theorems": { "type": "string", "maxLength": 5000 },
+        "formulas": { "type": "string", "maxLength": 5000 },
+        "examples": { "type": "string", "maxLength": 6000 },
+        "solvingMethods": { "type": "string", "maxLength": 5000 },
+        "commonMistakes": { "type": "string", "maxLength": 4000 },
+        "exercises": { "type": "string", "maxLength": 6000 },
+        "selfCheck": { "type": "string", "maxLength": 4000 },
+        "isSampleContent": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grade", "chapter", "title", "textbookNote", "objectives", "keyKnowledge", "definitions", "theorems", "formulas", "examples", "solvingMethods", "commonMistakes", "exercises", "selfCheck", "isSampleContent", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "QuestionItem": {
+      "title": "QuestionItem",
+      "description": "Câu hỏi trong ngân hàng bài tập và đề kiểm tra.",
+      "type": "object",
+      "properties": {
+        "grade": { "type": "number", "enum": [10, 11, 12] },
+        "chapter": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "difficulty": { "type": "string", "enum": ["nhan_biet", "thong_hieu", "van_dung", "van_dung_cao"] },
+        "type": { "type": "string", "enum": ["mcq", "true_false", "short_answer", "essay", "fill_blank"] },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "options": { "type": "array" },
+        "correctAnswer": { "type": "string", "maxLength": 1000 },
+        "solution": { "type": "string", "maxLength": 5000 },
+        "isSampleContent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grade", "chapter", "topic", "difficulty", "type", "prompt", "options", "correctAnswer", "solution", "isSampleContent", "createdAt", "updatedAt"]
+    },
+    "Model3DMetadata": {
+      "title": "Model3DMetadata",
+      "description": "Thông tin mô hình Hình học không gian 3D do quản trị viên quản lý.",
+      "type": "object",
+      "properties": {
+        "grade": { "type": "number", "enum": [11, 12] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "presetKey": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "hypothesis": { "type": "string", "maxLength": 2000 },
+        "conclusion": { "type": "string", "maxLength": 2000 },
+        "relatedKnowledge": { "type": "string", "maxLength": 3000 },
+        "formulas": { "type": "string", "maxLength": 2000 },
+        "sampleProblemMethod": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grade", "category", "title", "presetKey", "description", "hypothesis", "conclusion", "relatedKnowledge", "formulas", "sampleProblemMethod", "createdAt", "updatedAt"]
+    },
+    "AiModeConfig": {
+      "title": "AiModeConfig",
+      "description": "Cấu hình chế độ trợ giảng AI do Admin quản lý.",
+      "type": "object",
+      "properties": {
+        "modeId": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "systemPromptAddon": { "type": "string", "maxLength": 2000 },
+        "enabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["modeId", "label", "systemPromptAddon", "enabled", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Danh sách tài khoản được phân quyền quản trị viên.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Cấu hình chung của nền tảng Toán học Vippro (bao gồm ngày thi Tốt nghiệp THPT 2027 do Admin cập nhật).",
+      "type": "object",
+      "properties": {
+        "examDateIso": { "type": "string", "maxLength": 64 },
+        "examEndDateIso": { "type": "string", "maxLength": 64 },
+        "note": { "type": "string", "maxLength": 300 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examDateIso", "examEndDateIso", "note", "updatedBy", "updatedAt"]
+    },
+    "SourceDocument": {
+      "title": "SourceDocument",
+      "description": "Siêu dữ liệu tài liệu nguồn (SGK, tài liệu ôn tập) được xử lý và kiểm duyệt cho kho kiến thức.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "book": { "type": "string", "maxLength": 120 },
+        "volume": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "processing", "processed", "partial", "error"] },
+        "confirmed": { "type": "boolean" },
+        "totalPages": { "type": "number" },
+        "processedPages": { "type": "number" },
+        "chunkCount": { "type": "number" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "fileName", "book", "volume", "status", "confirmed", "totalPages", "processedPages", "chunkCount", "updatedBy", "updatedAt"]
+    },
+    "FormulaItem": {
+      "title": "FormulaItem",
+      "description": "Công thức toán học trong Thư viện Công thức Toán học Vippro.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "grade": { "type": "number", "enum": [10, 11, 12] },
+        "latex": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "conditions": { "type": "string", "maxLength": 1000 },
+        "symbols": { "type": "string", "maxLength": 1000 },
+        "example": { "type": "string", "maxLength": 2000 },
+        "sourceFile": { "type": "string", "maxLength": 240 },
+        "isFromSgk": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "grade", "latex", "conditions", "symbols", "example", "sourceFile", "isFromSgk", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Hồ sơ cá nhân, lớp học, tiến độ và câu hỏi đánh dấu của từng học sinh."
+    },
+    "/users/{userId}/practiceAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/PracticeAttempt" },
+      "description": "Lịch sử luyện tập và kiểm tra của học sinh."
+    },
+    "/users/{userId}/chatSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Danh sách phiên trò chuyện AI đã lưu của học sinh."
+    },
+    "/users/{userId}/chatSessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Các tin nhắn trong một phiên trò chuyện AI."
+    },
+    "/users/{userId}/memorySettings/{settingId}": {
+      "schema": { "$ref": "#/entities/MemorySetting" },
+      "description": "Cài đặt đồng ý lưu trữ trí nhớ dài hạn của người dùng."
+    },
+    "/users/{userId}/memoryNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/MemoryNote" },
+      "description": "Các ghi chú sở thích/mục tiêu học tập người dùng cho phép AI ghi nhớ."
+    },
+    "/users/{userId}/studyGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/StudyGoal" },
+      "description": "Lịch học và mục tiêu cá nhân của học sinh."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonContent" },
+      "description": "Kho kiến thức bài học Toán 10, 11, 12 do quản trị viên cập nhật."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionItem" },
+      "description": "Ngân hàng câu hỏi trắc nghiệm, đúng/sai, trả lời ngắn, tự luận."
+    },
+    "/models3d/{modelId}": {
+      "schema": { "$ref": "#/entities/Model3DMetadata" },
+      "description": "Thư viện mô hình hình học không gian 3D tùy chỉnh."
+    },
+    "/aiConfigs/{configId}": {
+      "schema": { "$ref": "#/entities/AiModeConfig" },
+      "description": "Cấu hình các chế độ trợ giảng Toán học Vippro."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Danh sách quản trị viên hệ thống."
+    },
+    "/siteConfigs/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Cấu hình công khai do quản trị viên thiết lập (ví dụ EXAM_DATE_2027)."
+    },
+    "/sourceDocuments/{docId}": {
+      "schema": { "$ref": "#/entities/SourceDocument" },
+      "description": "Trạng thái xác nhận và siêu dữ liệu tài liệu nguồn được đồng bộ từ Admin."
+    },
+    "/formulas/{formulaId}": {
+      "schema": { "$ref": "#/entities/FormulaItem" },
+      "description": "Công thức toán học bổ sung hoặc xác nhận bởi quản trị viên."
+    }
+  }
+}
